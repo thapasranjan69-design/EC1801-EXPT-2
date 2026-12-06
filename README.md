@@ -22,7 +22,9 @@ logic_gates.v	Logic-gate RTL
 logic_gates_tb.v	All input combinations and VCD generation
  # Verilog  Program
 
-'''logic_gates.v // Experiment 2 : Basic logic gates (AND, OR, NOT) module logic_gates (    input  a, b,    output y_and,    output y_or,    output y_not );    assign y_and = a & b;   // AND gate : Y = A . B    assign y_or  = a | b;   // OR gate  : Y = A + B    assign y_not = ~a;      // NOT gate : Y = A' endmodule'''
+'''
+logic_gates.v // Experiment 2 : Basic logic gates (AND, OR, NOT) module logic_gates (    input  a, b,    output y_and,    output y_or,    output y_not );    assign y_and = a & b;   // AND gate : Y = A . B    assign y_or  = a | b;   // OR gate  : Y = A + B    assign y_not = ~a;      // NOT gate : Y = A' endmodule
+'''
 
 
 
