@@ -21,11 +21,45 @@ File name	Purpose
 logic_gates.v	Logic-gate RTL
 logic_gates_tb.v	All input combinations and VCD generation
  # Verilog  Program
- logic_gates.v // Experiment 2 : Basic logic gates (AND, OR, NOT) module logic_gates (    input  a, b,    output y_and,    output y_or,    output y_not );    assign y_and = a & b;   // AND gate : Y = A . B    assign y_or  = a | b;   // OR gate  : Y = A + B    assign y_not = ~a;      // NOT gate : Y = A' endmodule
+ // Experiment 2: Basic logic gates (AND, OR, NOT)
+module logic_gates (
+    input  a,
+    input  b,
+    output y_and,
+    output y_or,
+    output y_not
+);
+
+assign y_and = a & b;   // AND gate : Y = A . B
+assign y_or  = a | b;   // OR gate  : Y = A + B
+assign y_not = ~a;      // NOT gate : Y = A'
+
+endmodule
+
 
 # **Test Bench Program**
-logic_gates_tb.v // Testbench for logic_gates module tb2;    reg  a, b;    wire y_and, y_or, y_not;    integer i;    // Instantiate the design under test    logic_gates uut (.a(a), .b(b), .y_and(y_and), .y_or(y_or), .y_not(y_not));    initial begin        // Waveform dump for DVE        $dumpfile("logic_gates.vcd");        $dumpvars(0, tb2);        $display(" a b | y_and y_or y_not");        $display("-----+-------------------");        $monitor(" %b %b |   %b     %b     %b", a, b, y_and, y_or, y_not);        // Apply all 4 input combinations        for (i = 0; i < 4; i = i + 1) begin            {a, b} = i;            #10;        end        $finish;    end endmodule
-
+// Testbench for logic_gates
+module tb2;
+reg a, b;
+wire y_and, y_or, y_not;
+integer i;
+// Instantiate the design under test
+logic_gates uut (.a(a), .b(b), .y_and(y_and), .y_or(y_or), .y_not(y_not));
+initial begin
+// Waveform dump for DVE
+$dumpfile("logic_gates.vcd");
+$dumpvars(0, tb2);
+$display(" a b | y_and y_or y_not");
+$display("-----|------------------");
+$monitor(" %b %b |   %b     %b     %b", a, b, y_and, y_or, y_not);
+// Apply all 4 input combinations
+for (i = 0; i < 4; i = i + 1) begin
+    {a, b} = i;
+    #10;
+end
+$finish;
+end
+endmodule
 
 
  
