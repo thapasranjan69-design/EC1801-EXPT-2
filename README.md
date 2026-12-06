@@ -21,7 +21,7 @@ File name	Purpose
 logic_gates.v	Logic-gate RTL
 logic_gates_tb.v	All input combinations and VCD generation
  # Verilog  Program
- // Experiment 2 : Basic logic gates (AND, OR, NOT)
+ '''// Experiment 2 : Basic logic gates (AND, OR, NOT)
 module logic_gates (
     input  a, b,
     output y_and,
@@ -31,7 +31,7 @@ module logic_gates (
     assign y_and = a & b;   // AND gate : Y = A . B
     assign y_or  = a | b;   // OR gate  : Y = A + B
     assign y_not = ~a;      // NOT gate : Y = A'
-endmodule
+endmodule'''
 
 
 # **Test Bench Program**
